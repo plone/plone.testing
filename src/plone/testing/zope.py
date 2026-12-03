@@ -19,6 +19,12 @@ import transaction
 import Zope2.Startup.run
 import ZPublisher.WSGIPublisher
 
+try:
+    from AccessControl import frozen
+except ImportError:  # AccessControl before 7.8
+    frozen = None
+
+
 _INSTALLED_PRODUCTS = {}
 
 PY3_10 = sys.version_info[0:2] >= (3, 10)
@@ -905,13 +911,28 @@ class WSGIServer(Layer):
 
     def setUp(self):
         self["host"] = self.host
-        self.setUpServer()
+        if frozen is not None:
+            self._security_was_frozen = frozen.is_frozen()
+        try:
+            self.setUpServer()
+        except BaseException:
+            self._restoreSecurityFreeze()
+            raise
         self["port"] = self.port
 
     def tearDown(self):
-        self.tearDownServer()
+        try:
+            self.tearDownServer()
+        finally:
+            self._restoreSecurityFreeze()
         del self["host"]
         del self["port"]
+
+    def _restoreSecurityFreeze(self):
+        # Zope freezes declarations at WSGI startup. Subsequent layers may
+        # initialize products again in this same interpreter.
+        if frozen is not None:
+            frozen._frozen = self._security_was_frozen
 
     def setUpServer(self):
         """Create a WSGI server instance and save it in self.server."""
