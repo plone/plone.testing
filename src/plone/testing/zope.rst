@@ -534,3 +534,10 @@ We can expect one of these exceptions:
     ...         raise exc
     ... else:
     ...     print('urlopen should have raised exception')
+
+A subsequent layer can declare security for its own product during setup::
+
+    >>> from AccessControl import allow_class
+    >>> class LaterProduct:
+    ...     pass
+    >>> allow_class(LaterProduct)
