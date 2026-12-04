@@ -10,7 +10,7 @@ requires = ["setuptools>=68.2,<83", "wheel"]
 
 [project]
 name = "plone.testing"
-version = "10.1.1.dev0"
+version = "10.1.1"
 description = "Testing infrastructure for Zope and Plone projects."
 classifiers = [
     "Development Status :: 5 - Production/Stable",

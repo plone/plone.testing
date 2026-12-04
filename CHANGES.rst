@@ -8,6 +8,24 @@ Changelog
 
 .. towncrier release notes start
 
+10.1.1 (2026-12-04)
+-------------------
+
+Bug fixes:
+
+
+- Restore the security declaration freeze state after a WSGI test server stops so subsequent layers can initialize products on Zope 6.4. (#150)
+
+
+Internal:
+
+
+- Move package metadata from ``setup.py`` to ``pyproject.toml``.
+  [plone devs]
+- Update configuration files.
+  [plone devs]
+
+
 10.1.0 (2026-08-21)
 -------------------
 

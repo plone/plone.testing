@@ -1,1 +1,0 @@
-Restore the security declaration freeze state after a WSGI test server stops so subsequent layers can initialize products on Zope 6.4.
