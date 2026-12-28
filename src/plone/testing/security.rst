@@ -1,11 +1,11 @@
 Security
 --------
 
-The Zope Security layers are found in the module ``plone.testing.security``:::
+The Zope Security layers are found in the module ``plone.testing.security``::
 
     >>> from plone.testing import security
 
-For testing, we need a testrunner:::
+For testing, we need a testrunner::
 
     >>> from zope.testrunner import runner
 
@@ -44,7 +44,7 @@ Layer setup stacks the current checkers.::
     Set up plone.testing.security.Checkers in ... seconds.
 
 We can now set up a checker.
-In real life, this may happen during ZCML configuration, but here will just call the API directlyMost likely, we'd do this in a child layer:::
+In real life, this may happen during ZCML configuration, but here will just call the API directlyMost likely, we'd do this in a child layer::
 
     >>> from zope.security.checker import defineChecker
     >>> fauxChecker = FauxChecker()
@@ -60,12 +60,12 @@ Let's now simulate a test that may use the checker.::
     True
     >>> security.CHECKERS.testTearDown()
 
-We still have the checker after test tear-down:::
+We still have the checker after test tear-down::
 
     >>> getCheckerForInstancesOf(DummyObject) is fauxChecker
     True
 
-However, when we tear down the layer, the checker is gone:::
+However, when we tear down the layer, the checker is gone::
 
     >>> runner.tear_down_unneeded(options, [], setupLayers, [])
     Tear down plone.testing.security.Checkers in ... seconds.
