@@ -98,7 +98,7 @@ If an exception is raised within the ``with`` block, the transaction is aborted,
     ...
     Exception: Test error
 
-The same is true if the transaction can not be committed at the end of the ``with`` block:::
+The same is true if the transaction can not be committed at the end of the ``with`` block::
 
     >>> import transaction
     >>> with zope.zopeApp() as app:
