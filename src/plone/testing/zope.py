@@ -268,6 +268,7 @@ def zopeApp(db=None, connection=None, environ=None):
             transaction.commit()
         except Exception as e:
             inner_exception = e
+            raise
     finally:
         try:
             app.REQUEST.close()
