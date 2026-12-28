@@ -1,11 +1,11 @@
 Zope Component Architecture layers
 ----------------------------------
 
-The ZCA layers are found in the module ``plone.testing.zca``:::
+The ZCA layers are found in the module ``plone.testing.zca``::
 
     >>> from plone.testing import zca
 
-For testing, we need a testrunner:::
+For testing, we need a testrunner::
 
     >>> from zope.testrunner import runner
 
@@ -15,7 +15,7 @@ Unit testing
 The ``UNIT_TESTING`` layer is used to set up a clean component registry between each test.
 It uses ``zope.testing.cleanup`` to clean up all global state.
 
-It has no bases:::
+It has no bases::
 
     >>> "%s.%s" % (zca.UNIT_TESTING.__module__, zca.UNIT_TESTING.__name__,)
     'plone.testing.zca.UnitTesting'
@@ -126,7 +126,7 @@ It may fire some events, which would show up in the event testing list.::
     >>> getEvents()
     [<Dummy event>]
 
-On test tear-down, the list is emptied again:::
+On test tear-down, the list is emptied again::
 
     >>> zca.EVENT_TESTING.testTearDown()
     >>> zca.UNIT_TESTING.testTearDown()
@@ -146,7 +146,7 @@ Layer cleanup
 The ``LAYER_CLEANUP`` layer is used to set up a clean component registry at the set-up and tear-down of a layer.
 It uses ``zope.testing.cleanup`` to clean up all global state.
 
-It has no bases:::
+It has no bases::
 
     >>> "%s.%s" % (zca.LAYER_CLEANUP.__module__, zca.LAYER_CLEANUP.__name__,)
     'plone.testing.zca.LayerCleanup'
@@ -179,7 +179,7 @@ The component registry is cleaned up on layer set-up and tear-down (but not betw
     >>> queryUtility(Interface, name="test-dummy") is None
     True
 
-A sub-layer may register additional components:::
+A sub-layer may register additional components::
 
     >>> provideUtility(DummyUtility("Dummy2"), provides=Interface, name="test-dummy2")
 
@@ -253,7 +253,7 @@ Let's now simulate a test that uses this configuration context to load the same 
     ... </configure>""", context=context) is context
     True
 
-The utility is now registered:::
+The utility is now registered::
 
     >>> queryUtility(Interface, name="test-dummy")
     <Dummy utility>
@@ -338,7 +338,7 @@ To begin with, we have the default registry.::
     >>> queryUtility(IDummyUtility, name="layer") is None
     True
 
-We'll now simulate layer setup. This will push a new registry onto the stack:::
+We'll now simulate layer setup. This will push a new registry onto the stack::
 
     >>> COMPONENT_SANDBOX.setUp()
 
@@ -351,7 +351,7 @@ We'll now simulate layer setup. This will push a new registry onto the stack:::
     >>> queryUtility(IDummyUtility, name="layer")
     <DummyUtility layer>
 
-We'll then simulate a test that registers a global component:::
+We'll then simulate a test that registers a global component::
 
     >>> COMPONENT_SANDBOX.testSetUp()
 
@@ -375,7 +375,7 @@ We can also register a new one.::
     >>> queryUtility(IDummyUtility, name="test")
     <DummyUtility test>
 
-On test tear-down, only the second utility disappears:::
+On test tear-down, only the second utility disappears::
 
     >>> COMPONENT_SANDBOX.testTearDown()
 
@@ -391,7 +391,7 @@ On test tear-down, only the second utility disappears:::
     >>> queryUtility(IDummyUtility, name="test") is None
     True
 
-If we tear down the layer too, we're back where we started:::
+If we tear down the layer too, we're back where we started::
 
     >>> COMPONENT_SANDBOX.tearDown()
 
@@ -422,7 +422,7 @@ Before layer setup, the utility is not registered.::
     True
 
 We'll now simulate layer setup.
-This pushes a new registry onto the stack:::
+This pushes a new registry onto the stack::
 
     >>> ZCML_SANDBOX.setUp()
 
@@ -454,7 +454,7 @@ We'll now simulate the setup of the more specific layer.::
 
     >>> OTHER_ZCML_SANDBOX.setUp()
 
-After setUp, the second utility is registered:::
+After setUp, the second utility is registered::
 
     >>> queryUtility(Interface, name="more_specific_layer")
     <Dummy utility>

@@ -5,7 +5,7 @@ The Zope Publisher layers are found in the module ``plone.testing.publisher``::
 
     >>> from plone.testing import publisher
 
-For testing, we need a testrunner:::
+For testing, we need a testrunner::
 
     >>> from zope.testrunner import runner
 
@@ -79,7 +79,7 @@ Let's now simulate a test that uses this configuration context to load the same 
     ... </configure>""", context=context) is context
     True
 
-The permission and view are now registered:::
+The permission and view are now registered::
 
     >>> from zope.component import queryUtility
     >>> from zope.security.interfaces import IPermission
@@ -97,7 +97,7 @@ The permission and view are now registered:::
     ...   and x.name==u"plone.testing-test"]
     [<class '....plone.testing-test'>]
 
-We can then simulate test tear-down:::
+We can then simulate test tear-down::
 
     >>> publisher.PUBLISHER_DIRECTIVES.testTearDown()
     >>> security.CHECKERS.testTearDown()

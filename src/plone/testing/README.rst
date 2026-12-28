@@ -115,7 +115,7 @@ To use ``plone.testing`` in your own package, you need to add it as a dependency
 Most people prefer to keep test-only dependencies separate, so that they do not need to be installed in scenarios (such as on a production server) where the tests will not be run.
 This can be achieved using a ``test`` extra.
 
-In ``setup.py``, add or modify the ``extras_require`` option, like so:::
+In ``setup.py``, add or modify the ``extras_require`` option, like so::
 
     extras_require = {
         'test': [
@@ -127,7 +127,7 @@ You can add other test-only dependencies to that list as well, of course.
 
 To run tests, you need a test runner.
 If you are using ``zc.buildout``, you can install a test runner using the `zc.recipe.testrunner`_ recipe.
-For example, you could add the following to your ``buildout.cfg``:::
+For example, you could add the following to your ``buildout.cfg``::
 
     [test]
     recipe = zc.recipe.testrunner
@@ -135,7 +135,7 @@ For example, you could add the following to your ``buildout.cfg``:::
         my.package [test]
     defaults = ['--auto-color', '--auto-progress']
 
-You'll also need to add this part to the ``parts`` list, of course:::
+You'll also need to add this part to the ``parts`` list, of course::
 
     [buildout]
     parts =
@@ -500,7 +500,7 @@ The layer instance is conventionally also found in ``testing.py``, just after th
     If you *do* implement ``__init__()``, be sure to call the ``super`` version as well.
 
 The layer shown above did not have any base layers (dependencies).
-Here is an example of another layer that depends on it:::
+Here is an example of another layer that depends on it::
 
     >>> class ZIGSpaceShip(Layer):
     ...     defaultBases = (SPACE_SHIP,)
@@ -546,7 +546,7 @@ Advanced - overriding bases
 In some cases, it may be useful to create a copy of a layer, but change its bases.
 One reason to do this may if you are reusing a layer from another module, and you need to change the order in which layers are set up and torn down.
 
-Normally, of course, you would just reuse the layer instance, either directly in a test, or in the ``defaultBases`` tuple of another layer, but if you need to change the bases, you can pass a new list of bases to the layer instance constructor:::
+Normally, of course, you would just reuse the layer instance, either directly in a test, or in the ``defaultBases`` tuple of another layer, but if you need to change the bases, you can pass a new list of bases to the layer instance constructor::
 
     >>> class CATSMessage(Layer):
     ...
@@ -575,7 +575,7 @@ Layer combinations
 ------------------
 
 Sometimes, it is useful to be able to combine several layers into one, without adding any new fixture.
-One way to do this is to use the ``Layer`` class directly and instantiate it with new bases:::
+One way to do this is to use the ``Layer`` class directly and instantiate it with new bases::
 
     >>> COMBI_LAYER = Layer(bases=(CATS_MESSAGE, SPACE_SHIP,), name="Combi")
 
@@ -592,7 +592,7 @@ Many layers will manage one or more resources that are used either by other laye
 Examples may include database connections, thread-local objects, or configuration data.
 
 ``plone.testing`` contains a simple resource storage abstraction that makes it easy to access resources from dependent layers or tests.
-The resource storage uses dictionary notation:::
+The resource storage uses dictionary notation::
 
     >>> class WarpDrive(object):
     ...     """A shared resource"""
@@ -665,7 +665,7 @@ Nor should it be used by any test cases.
 Conversely, ``warpDrive`` is a shared resource that is exposed to other layers and test cases.
 
 The distinction becomes even more important when you consider how a test case may access the shared resource.
-We'll discuss how to write test cases that use layers shortly, but consider the following test:::
+We'll discuss how to write test cases that use layers shortly, but consider the following test::
 
     >>> import unittest
     >>> class TestFasterThanLightTravel(unittest.TestCase):
@@ -680,7 +680,7 @@ It knows that its layer defines one called ``warpDrive``.
 It does not know or care that the warp drive was actually initiated by the ``ConstitutionClassSpaceShip`` base layer.
 
 If, however, the base layer had assigned the resource as an instance variable, it would not inherit to child layers (remember: layer bases are not base classes!).
-The syntax to access it would be:::
+The syntax to access it would be::
 
     self.layer.__bases__[0].warpDrive
 
@@ -737,7 +737,7 @@ They all take the form ``self.assertSomething()``, e.g.
 ``self.assertEqual(result, expectedValue)``.
 See the `unittest`_ documentation for details.
 
-Putting this together, let's expand on our previous example unit test:::
+Putting this together, let's expand on our previous example unit test::
 
     >>> import unittest
 
@@ -808,7 +808,7 @@ Trying to kill these two birds with one stone normally leaves you with an unappe
 Docstring doctests
 ~~~~~~~~~~~~~~~~~~
 
-Doctests can be added to any module, class or function docstring:::
+Doctests can be added to any module, class or function docstring::
 
     def canOutrunKlingons(warpDrive):
         """Find out of the given warp drive can outrun Klingons.
@@ -834,7 +834,7 @@ Doctests can be added to any module, class or function docstring:::
         """
         return warpDrive.maxSpeed > 8.0
 
-To add the doctests from a particular module to a test suite, you need to use the ``test_suite()`` function hook:::
+To add the doctests from a particular module to a test suite, you need to use the ``test_suite()`` function hook::
 
     >>> import doctest
     >>> def test_suite():
@@ -896,7 +896,7 @@ File doctests
 Doctests contained in a file are similar to those contained in docstrings.
 File doctests are better suited to narrative documentation covering the usage of an entire module or package.
 
-For example, if we had a file called ``spaceship.txt`` with doctests, we could add it to the test suite above with:::
+For example, if we had a file called ``spaceship.txt`` with doctests, we could add it to the test suite above with::
 
     >>> def test_suite():
     ...     suite = unittest.TestSuite()
@@ -945,7 +945,7 @@ To manage a simple test fixture for a doctest, you can define set-up and tear-do
 These are both passed a single argument, a ``DocTest`` object.
 The most useful attribute of this object is ``globs``, which is a mutable dictionary of globals available in the test.
 
-For example:::
+For example::
 
     >>> def setUpKlingons(doctest):
     ...     doctest.globs['oldStyleKlingons'] = True
@@ -975,7 +975,7 @@ To make it easier to do this, ``plone.testing`` comes with a helper function cal
 Its first argument is a test suite.
 The second argument is the layer.
 
-For example:::
+For example::
 
     >>> from plone.testing import layered
     >>> def test_suite():
@@ -985,7 +985,7 @@ For example:::
     ...     ])
     ...     return suite
 
-This is equivalent to:::
+This is equivalent to::
 
     >>> def test_suite():
     ...     suite = unittest.TestSuite()
@@ -1014,7 +1014,7 @@ This can then be invoked in the ``setUp()`` and ``tearDown()`` fixture lifecycle
 
     >>> from zope.testing import cleanup
 
-Let's say we had a global registry, implemented as a dictionary:::
+Let's say we had a global registry, implemented as a dictionary::
 
     >>> SOME_GLOBAL_REGISTRY = {}
 
@@ -1023,7 +1023,7 @@ Since that's a no-argument method, it is perfect as a cleanup handler.::
 
     >>> cleanup.addCleanUp(SOME_GLOBAL_REGISTRY.clear)
 
-We can now use the ``cleanUp()`` method to execute all registered cleanups:::
+We can now use the ``cleanUp()`` method to execute all registered cleanups::
 
     >>> cleanup.cleanUp()
 
@@ -1039,12 +1039,12 @@ You may wish to test some code that uses ``zope.event`` to fire specific events.
 
 To use this, you first need to set up event testing.
 Some of the layers shown below will do this for you, but you can do it yourself by calling the ``eventtesting.setUp()`` method, e.g.
-from your own ``setUp()`` method:::
+from your own ``setUp()`` method::
 
     >>> eventtesting.setUp()
 
 This simply registers a few catch-all event handlers.
-Once you have executed the code that is expected to fire events, you can use the ``getEvents()`` helper function to obtain a list of the event instances caught:::
+Once you have executed the code that is expected to fire events, you can use the ``getEvents()`` helper function to obtain a list of the event instances caught::
 
     >>> events = eventtesting.getEvents()
 
@@ -1059,7 +1059,7 @@ Only those events where the filter function returns ``True`` will be included.
 
 The ``eventtesting`` module registers a cleanup action as outlined above.
 When you call ``cleanup.cleanUp()`` (or ``eventtesting.clearEvents()``, which is the handler it registers), the events list will be cleared, ready for the next test.
-Here, we'll do it manually:::
+Here, we'll do it manually::
 
     >>> eventtesting.clearEvents()
 
@@ -1071,13 +1071,13 @@ Many tests require a request object, often with particular request/form variable
 
     >>> from zope.publisher.browser import TestRequest
 
-A simple test request can be constructed with no arguments:::
+A simple test request can be constructed with no arguments::
 
     >>> request = TestRequest()
 
 To add a body input stream, pass a ``StringIO`` or file as the first parameter.
 To set the environment (request headers), use the ``environ`` keyword argument.
-To simulate a submitted form, use the ``form`` keyword argument:::
+To simulate a submitted form, use the ``form`` keyword argument::
 
     >>> request = TestRequest(form=dict(field1='foo', field2=1))
 
@@ -1090,7 +1090,7 @@ Many test fixtures will depend on having a minimum of Zope Component Architectur
 In normal operation, these would probably be registered via ZCML, but in a unit test, you should avoid loading the full ZCML configuration of your package (and its dependencies).
 
 Instead, you can use the Python API in `zope.component`_ to register global components instantly.
-The three most commonly used functions are:::
+The three most commonly used functions are::
 
     >>> from zope.component import provideAdapter
     >>> from zope.component import provideUtility
@@ -1116,7 +1116,7 @@ This can be achieved using the ``zope.configuration`` API.::
 
 The ``xmlconfig`` module contains two methods for loading ZCML.
 
-``xmlconfig.string()`` can be used to load a literal string of ZCML:::
+``xmlconfig.string()`` can be used to load a literal string of ZCML::
 
     >>> xmlconfig.string("""\
     ... <configure xmlns="http://namespaces.zope.org/zope" package="plone.testing">
@@ -1131,7 +1131,7 @@ Also note that unless the optional second argument (``context``) is passed, a ne
 It therefore becomes necessary to explicitly ``<include />`` the files that contain the directives you want to use (the one in ``zope.component`` is a common example).
 Layers that set up ZCML configuration may expose a resource which can be passed as the ``context`` parameter, usually called ``configurationContext`` - see below.
 
-To load the configuration for a particular package, use ``xmlconfig.file()``:::
+To load the configuration for a particular package, use ``xmlconfig.file()``::
 
     >>> import zope.component
     >>> context = xmlconfig.file('meta.zcml', zope.component)
@@ -1151,7 +1151,7 @@ These are recorded in a special registry, and may have an ``initialize()`` hook 
 
 Zope 2 will find and execute any products during startup.
 For testing, we need to explicitly list the products to install.
-Provided you are using ``plone.testing`` with Zope, you can use the following:::
+Provided you are using ``plone.testing`` with Zope, you can use the following::
 
     from plone.testing import zope
 
@@ -1162,7 +1162,7 @@ This would normally be used during layer ``setUp()``.
 Note that the basic Zope application context must have been set up before doing this.
 The usual way to ensure this, is to use a layer that is based on ``zope.STARTUP`` - see below.
 
-To tear down such a layer, you should do:::
+To tear down such a layer, you should do::
 
     from plone.testing import zope
 
@@ -1181,7 +1181,7 @@ Note:
 Functional testing
 ------------------
 
-For functional tests that aim to simulate the browser, you can use `zope.testbrowser`_ in a Python test or doctest:::
+For functional tests that aim to simulate the browser, you can use `zope.testbrowser`_ in a Python test or doctest::
 
     >>> from zope.testbrowser.browser import Browser
     >>> browser = Browser()
@@ -1189,7 +1189,7 @@ For functional tests that aim to simulate the browser, you can use `zope.testbro
 This provides a simple API to simulate browser input, without actually running a web server thread or scripting a live browser (as tools such as Selenium_ do).
 The downside is that it is not possible to test JavaScript- dependent behaviour.
 
-If you are testing a Zope application, you need to change the import location slightly, and pass the application root to the method:::
+If you are testing a Zope application, you need to change the import location slightly, and pass the application root to the method::
 
     from plone.testing.zope import Browser
     browser = Browser(app)
@@ -1286,13 +1286,13 @@ This allows custom ZCML to be loaded as described above.
 
 The ``configurationContext`` resource should be used when loading custom ZCML.
 To ensure isolation, you should stack this using the ``stackConfigurationContext()`` helper.
-For example, if you were writing a ``setUp()`` method in a layer that had ``zca.ZCML_DIRECTIVES`` as a base, you could do:::
+For example, if you were writing a ``setUp()`` method in a layer that had ``zca.ZCML_DIRECTIVES`` as a base, you could do::
 
     self['configurationContext'] = context = zca.stackConfigurationContext(self.get('configurationContext'))
     xmlconfig.string(someZCMLString, context=context)
 
 This will create a new configuration context with the state of the base layer's context.
-On tear-down, you should delete the layer-specific resource:::
+On tear-down, you should delete the layer-specific resource::
 
     del self['configurationContext']
 
