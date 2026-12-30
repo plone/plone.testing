@@ -34,7 +34,7 @@ The default for all layers is to take the module name from the stack frame where
 In doctests, that doesn't work, though, so we fall back on the module name of the layer class.
 The two are often the same, of course.
 
-This layer now has the bases, name and module we set:::
+This layer now has the bases, name and module we set::
 
     >>> SIMPLE_LAYER.__bases__
     (<Layer 'plone.testing.layer.Null layer'>,)
@@ -45,7 +45,7 @@ This layer now has the bases, name and module we set:::
     >>> SIMPLE_LAYER.__module__
     'plone.testing.tests'
 
-The ``name`` argument is required when using ``Layer`` directly (but not when using a subclass):::
+The ``name`` argument is required when using ``Layer`` directly (but not when using a subclass)::
 
     >>> Layer((SIMPLE_LAYER,))
     Traceback (most recent call last):
@@ -135,7 +135,7 @@ Inconsistent bases
 ~~~~~~~~~~~~~~~~~~
 
 Layer bases are maintained in an order that is semantically equivalent to the "method resolution order" Python maintains for base classes.
-We can get this from the ``baseResolutionOrder`` attribute:::
+We can get this from the ``baseResolutionOrder`` attribute::
 
     >>> CHILD_LAYER.baseResolutionOrder
     (<Layer 'builtins.Child layer'>, <Layer 'builtins.BaseLayer'>)
@@ -228,7 +228,7 @@ Let's tear down the layer (which deletes the resource) and see what happens.::
     >>> LAYER4['foo']
     2
 
-We can continue up the chain:::
+We can continue up the chain::
 
     >>> LAYER2.tearDown()
     >>> LAYER4['foo']
@@ -238,7 +238,7 @@ We can continue up the chain:::
     >>> LAYER4['foo']
     3
 
-Once we've deleted the last key, we'll get a ``KeyError``:::
+Once we've deleted the last key, we'll get a ``KeyError``::
 
     >>> LAYER3.tearDown()
     >>> LAYER4['foo']
@@ -251,7 +251,7 @@ To guard against this, we can use the ``get()`` method.::
     >>> LAYER4.get('foo', -1)
     -1
 
-We can also test with 'in':::
+We can also test with 'in'::
 
     >>> 'foo' in LAYER4
     False
@@ -321,7 +321,7 @@ We'll then create the child layer that overrides this resource.::
 
 We'll first set up the base layers on their own and simulate two tests.
 
-A test with RESOURCE_BASE_LAYER1 only would look like this:::
+A test with RESOURCE_BASE_LAYER1 only would look like this::
 
     >>> RESOURCE_BASE_LAYER1.setUp()
 
@@ -331,7 +331,7 @@ A test with RESOURCE_BASE_LAYER1 only would look like this:::
 
     >>> RESOURCE_BASE_LAYER1.tearDown()
 
-A test with RESOURCE_BASE_LAYER2 would look like this:::
+A test with RESOURCE_BASE_LAYER2 would look like this::
 
     >>> RESOURCE_BASE_LAYER1.setUp()
     >>> RESOURCE_BASE_LAYER2.setUp()
@@ -346,7 +346,7 @@ A test with RESOURCE_BASE_LAYER2 would look like this:::
     >>> RESOURCE_BASE_LAYER2.tearDown()
     >>> RESOURCE_BASE_LAYER1.tearDown()
 
-A test with RESOURCE_BASE_LAYER3 only would look like this:::
+A test with RESOURCE_BASE_LAYER3 only would look like this::
 
     >>> RESOURCE_BASE_LAYER3.setUp()
 
@@ -406,7 +406,7 @@ Asymmetric deletion
 
 It is an error to create or shadow a resource in a set-up lifecycle method and not delete it again in the tear-down.
 It is also an error to delete a resource that was not explicitly created.
-These two layers break those roles:::
+These two layers break those roles::
 
     >>> class BadLayer1(Layer):
     ...     def setUp(self):
@@ -422,7 +422,7 @@ These two layers break those roles:::
     ...         self['bar'] = 2
     >>> BAD_LAYER2 = BadLayer2()
 
-Let's simulate a test that uses ``BAD_LAYER2``:::
+Let's simulate a test that uses ``BAD_LAYER2``::
 
     >>> BAD_LAYER1.setUp()
     >>> BAD_LAYER2.setUp()
@@ -441,7 +441,7 @@ Let's simulate a test that uses ``BAD_LAYER2``:::
 
 Here, we've got an error in the base layer.
 This is because the resource is actually associated with the layer that first created it, in this case ``BASE_LAYER2``.
-This one remains intact and orphaned:::
+This one remains intact and orphaned::
 
     >>> 'foo' in BAD_LAYER2._resources
     True
@@ -452,7 +452,7 @@ Doctest layer helper
 ~~~~~~~~~~~~~~~~~~~~
 
 The ``doctest`` module is not aware of ``zope.testing``'s layers concept.
-Therefore, the syntax for creating a doctest with a layer and adding it to a test suite is somewhat contrived: the test suite has to be created first, and then the layer attribute set on it:::
+Therefore, the syntax for creating a doctest with a layer and adding it to a test suite is somewhat contrived: the test suite has to be created first, and then the layer attribute set on it::
 
     >>> class DoctestLayer(Layer):
     ...     pass
@@ -476,7 +476,7 @@ Therefore, the syntax for creating a doctest with a layer and adding it to a tes
     True
 
 
-To make this a little easier - especially when setting up multiple tests - a helper function called ``layered`` is provided:::
+To make this a little easier - especially when setting up multiple tests - a helper function called ``layered`` is provided::
 
     >>> from plone.testing import layered
 

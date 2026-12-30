@@ -1,11 +1,11 @@
 Zope Object Database layers
 ---------------------------
 
-The ZODB layers are found in the module ``plone.testing.zodb``:::
+The ZODB layers are found in the module ``plone.testing.zodb``::
 
     >>> from plone.testing import zodb
 
-For testing, we need a testrunner:::
+For testing, we need a testrunner::
 
     >>> from zope.testrunner import runner
 
@@ -175,7 +175,7 @@ The example above shows how to create a simple test fixture with a custom databa
 It is sometimes useful to be able to stack these fixtures, so that a base layer sets up some data for one set of tests, and a child layer extends this, temporarily, with more data.
 
 This can be achieved using layer bases and resource shadowing, combined with ZODB's stackable DemoStorage.
-There is even a helper function available:::
+There is even a helper function available::
 
     >>> from plone.testing import Layer
     >>> from plone.testing import zodb

@@ -1,11 +1,11 @@
 Zope WSGI layers
 ----------------
 
-The Zope WSGI layers are found in the module ``plone.testing.zope``:::
+The Zope WSGI layers are found in the module ``plone.testing.zope``::
 
     >>> from plone.testing import zope
 
-For testing, we need a testrunner:::
+For testing, we need a testrunner::
 
     >>> from zope.testrunner import runner
 
@@ -29,13 +29,13 @@ On layer setup, Zope is initialised in a lightweight manner.
 This involves certain patches to global modules that Zope manages, to reduce setup time, a database based on ``DemoStorage``, and a minimal set of products that must be installed for Zope 2 to work.
 A minimal set of ZCML is loaded, but packages in the ``Products`` namespace are not automatically configured.
 
-Let's just verify that we have an empty component registry before the test:::
+Let's just verify that we have an empty component registry before the test::
 
     >>> from zope.component import getSiteManager
     >>> list(getSiteManager().registeredAdapters())
     []
 
-Five sets a special vocabulary registry upon the layer setup, but there's a default one set before:::
+Five sets a special vocabulary registry upon the layer setup, but there's a default one set before::
 
     >>> from zope.schema.vocabulary import getVocabularyRegistry
     >>> getVocabularyRegistry()
@@ -90,7 +90,7 @@ In this case, you will need to close the connection yourself.::
 
     >>> conn.close()
 
-If an exception is raised within the ``with`` block, the transaction is aborted, but the connection is still closed (if it was opened by the context manager):::
+If an exception is raised within the ``with`` block, the transaction is aborted, but the connection is still closed (if it was opened by the context manager)::
 
     >>> with zope.zopeApp() as app:
     ...     raise Exception("Test error")
@@ -108,7 +108,7 @@ The same is true if the transaction can not be committed at the end of the ``wit
     transaction.interfaces.DoomedTransaction: transaction doomed, cannot commit
 
 It is common to combine the ``zopeApp()`` context manager with a stacked ``DemoStorage`` to set up a layer-specific fixture.
-As a sketch:::
+As a sketch::
 
     from plone.testing import Layer, zope, zodb
 
@@ -141,12 +141,12 @@ After layer setup, the global component registry contains a number of components
     >>> len(list(getSiteManager().registeredAdapters())) > 1 # in fact, > a lot
     True
 
-And Five has set a ``Zope2VocabularyRegistry`` vocabulary registry:::
+And Five has set a ``Zope2VocabularyRegistry`` vocabulary registry::
 
     >>> getVocabularyRegistry()
     <....Zope2VocabularyRegistry object at ...>
 
-To load additional ZCML, you can use the ``configurationContext`` resource:::
+To load additional ZCML, you can use the ``configurationContext`` resource::
 
     >>> zope.STARTUP['configurationContext']
     <zope.configuration.config.ConfigurationMachine object ...>
@@ -223,12 +223,12 @@ The test may now inspect and modify the environment.::
     >>> 'acl_users' in app.objectIds() and 'folder1' in app.objectIds()
     True
 
-The request is also available:::
+The request is also available::
 
     >>> zope.INTEGRATION_TESTING['request'] # would normally be self.layer['request']
     <HTTPRequest, URL=http://nohost>
 
-We can create a user and simulate logging in as that user, using the ``zope.login()`` helper:::
+We can create a user and simulate logging in as that user, using the ``zope.login()`` helper::
 
     >>> app._addRole('role1')
     >>> ignore = app['acl_users'].userFolderAddUser('user1', 'secret', ['role1'], [])
@@ -242,7 +242,7 @@ There is no need to give the password.::
     >>> getSecurityManager().getUser()
     <User 'user1'>
 
-You can change the roles of a user using the ``zope.setRoles()`` helper:::
+You can change the roles of a user using the ``zope.setRoles()`` helper::
 
     >>> sorted(getSecurityManager().getUser().getRolesInContext(app))
     ['Authenticated', 'role1']
@@ -251,13 +251,13 @@ You can change the roles of a user using the ``zope.setRoles()`` helper:::
     >>> getSecurityManager().getUser().getRolesInContext(app)
     ['Authenticated']
 
-To become the anonymous user again, use ``zope.logout()``:::
+To become the anonymous user again, use ``zope.logout()``::
 
     >>> zope.logout()
     >>> getSecurityManager().getUser()
     <SpecialUser 'Anonymous User'>
 
-On tear-down, the transaction is rolled back:::
+On tear-down, the transaction is rolled back::
 
     >>> zope.INTEGRATION_TESTING.testTearDown()
     >>> zope.STARTUP.testTearDown()
@@ -273,7 +273,7 @@ On tear-down, the transaction is rolled back:::
     True
 
 
-Let's tear down the layers:::
+Let's tear down the layers::
 
     >>> runner.tear_down_unneeded(options, [], setupLayers, [])
     Tear down plone.testing.zope.IntegrationTesting in ... seconds.
@@ -343,7 +343,7 @@ On tear-down, the database is torn down.::
     ...     'acl_users' in app.objectIds() and 'folder1' not in app.objectIds()
     True
 
-Let's tear down the layer:::
+Let's tear down the layer::
 
     >>> runner.tear_down_unneeded(options, [], setupLayers, [])
     Tear down plone.testing.zope.FunctionalTesting in ... seconds.
@@ -365,17 +365,17 @@ To use the test browser with a ``FunctionalTesting`` layer (such as the default 
     Set up plone.testing.zope.Startup in ... seconds.
     Set up plone.testing.zope.FunctionalTesting in ... seconds.
 
-Let's simulate a test:::
+Let's simulate a test::
 
     >>> zope.STARTUP.testSetUp()
     >>> zope.FUNCTIONAL_TESTING.testSetUp()
 
-In the test, we can create a test browser client like so:::
+In the test, we can create a test browser client like so::
 
     >>> app = zope.FUNCTIONAL_TESTING['app'] # would normally be self.layer['app']
     >>> browser = zope.Browser(app)
 
-It is usually best to let Zope errors be shown with full tracebacks:::
+It is usually best to let Zope errors be shown with full tracebacks::
 
     >>> browser.handleErrors = False
 
@@ -385,14 +385,14 @@ For those changes to be visible to the test browser, however, we need to commit 
     >>> _ = app.manage_addDTMLDocument('dtml-doc-1')
     >>> import transaction; transaction.commit()
 
-We can now view this via the test browser:::
+We can now view this via the test browser::
 
     >>> browser.open(app.absolute_url() + '/dtml-doc-1')
     >>> 'This is the dtml-doc-1 Document.' in browser.contents
     True
 
 The test browser integration converts the URL into a request and passes control to Zope's publisher.
-Let's check that query strings are available for input processing:::
+Let's check that query strings are available for input processing::
 
     >>> from urllib.parse import urlencode
     >>> _ = app.manage_addDTMLDocument('dtml-doc-2', file='<dtml-var foo>')
@@ -434,7 +434,7 @@ On tear-down, the database is torn down.::
     ...         and 'file1' not in app.objectIds()
     True
 
-Let's tear down the layer:::
+Let's tear down the layer::
 
     >>> runner.tear_down_unneeded(options, [], setupLayers, [])
     Tear down plone.testing.zope.FunctionalTesting in ... seconds.
