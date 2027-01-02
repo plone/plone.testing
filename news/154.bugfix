@@ -1,0 +1,1 @@
+``zopeApp()`` no longer hides an exception raised while committing the transaction. (#154)

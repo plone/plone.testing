@@ -98,6 +98,15 @@ If an exception is raised within the ``with`` block, the transaction is aborted,
     ...
     Exception: Test error
 
+The same is true if the transaction can not be committed at the end of the ``with`` block::
+
+    >>> import transaction
+    >>> with zope.zopeApp() as app:
+    ...     transaction.doom()
+    Traceback (most recent call last):
+    ...
+    transaction.interfaces.DoomedTransaction: transaction doomed, cannot commit
+
 It is common to combine the ``zopeApp()`` context manager with a stacked ``DemoStorage`` to set up a layer-specific fixture.
 As a sketch::
 
